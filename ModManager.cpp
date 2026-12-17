@@ -33,8 +33,8 @@ void showMods(const std::vector<Mod> &mods) {
   if (mods.empty()) {
     std::cout << "\nNo mods installed\n";
   } else {
+    std::cout << "\n--------Mods----------\n";
     for (const Mod &element : mods) {
-      std::cout << "\n--------Mods----------\n";
       std::cout << element.name << "  " << element.version << "   "
                 << (element.installed ? "installed" : "not installed")
                 << std::endl;
