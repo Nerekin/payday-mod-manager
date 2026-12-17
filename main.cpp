@@ -73,8 +73,9 @@ void mainMenu(std::vector<Mod> &mods) {
 }
 
 int main() {
-  ensureModDirectoryExist("mods");
   std::vector<Mod> mods;
+  ensureModDirectoryExist("mods");
+  loadModsFromDirectory(mods, "mods");
 
   mainMenu(mods);
 }
