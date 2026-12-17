@@ -15,7 +15,6 @@ bool toggleModStatus(std::vector<Mod> &mods, const std::string &name);
 void findMod(const std::vector<Mod> &mods, const std::string &name);
 void showMods(const std::vector<Mod> &mods);
 void ensureModDirectoryExist(const std::string &path);
-void loadModsFromDirectory(const std::vector<Mod> &mods,
-                           const std::string &path);
+void loadModsFromDirectory(std::vector<Mod> &mods, const std::string &path);
 
 #endif
