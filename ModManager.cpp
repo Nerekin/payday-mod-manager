@@ -22,7 +22,7 @@ bool ModManager::toggleModStatus(const std::string &name) {
   return false;
 }
 
-void ModManager::findMod(const std::string &name) {
+void ModManager::findMod(const std::string &name) const {
   for (const Mod &mod : m_mods) {
     if (mod.name == name) {
       std::cout << mod.name << "  " << mod.version << "   "
@@ -54,7 +54,7 @@ void ModManager::ensureModDirectoryExist() {
       std::filesystem::create_directory(m_directory);
     }
   } catch (const std::filesystem::filesystem_error &e) {
-    std::cerr << "Error: failed to create mods directory" << e.what() << '\n';
+    std::cerr << "Error: failed to create mods directory: " << e.what() << '\n';
   }
 }
 
@@ -64,10 +64,10 @@ void ModManager::loadModsFromDirectory() {
       if (entry.is_directory()) {
         std::string mod_name = entry.path().filename().string();
         Mod mod{mod_name, "unknown", true};
-        m_mods.push_back(mod);
+        m_mods.push_back(std::move(mod));
       }
     }
   } catch (const std::filesystem::filesystem_error &e) {
-    std::cerr << "Error: failed reading\n" << e.what() << '\n';
+    std::cerr << "Error: failed reading: " << e.what() << '\n';
   }
 }

@@ -1,7 +1,6 @@
 #ifndef MODMANAGER_H
 #define MODMANAGER_H
 
-#include <filesystem>
 #include <string>
 #include <vector>
 
@@ -20,12 +19,12 @@ private:
   void loadModsFromDirectory();
 
 public:
-  ModManager(const std::string &directory);
+  explicit ModManager(const std::string &directory);
 
   void addMod(const Mod &mod);
   void showMods() const;
   bool toggleModStatus(const std::string &name);
-  void findMod(const std::string &name);
+  void findMod(const std::string &name) const;
 };
 
 #endif
