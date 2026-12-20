@@ -2,7 +2,7 @@
 #include <iostream>
 #include <limits>
 
-void mainMenu(std::vector<Mod> &mods) {
+void mainMenu(ModManager &manager) {
   int choice = 0;
 
   do {
@@ -23,20 +23,20 @@ void mainMenu(std::vector<Mod> &mods) {
 
     switch (choice) {
     case 1:
-      showMods(mods);
+      manager.showMods();
       break;
     case 2: {
-      Mod new_mod;
+      Mod mod;
 
       std::cout << "\nWrite the mod name: ";
-      std::getline(std::cin >> std::ws, new_mod.name);
+      std::getline(std::cin >> std::ws, mod.name);
 
       std::cout << "Write the mod version: ";
-      std::getline(std::cin >> std::ws, new_mod.version);
+      std::getline(std::cin >> std::ws, mod.version);
 
-      new_mod.installed = true;
+      mod.installed = true;
 
-      addMod(mods, new_mod);
+      manager.addMod(mod);
       break;
     }
 
@@ -46,7 +46,7 @@ void mainMenu(std::vector<Mod> &mods) {
       std::cout << "\nWrite the mod name: ";
       std::getline(std::cin >> std::ws, name);
 
-      toggleModStatus(mods, name);
+      manager.toggleModStatus(name);
 
       break;
     }
@@ -57,7 +57,7 @@ void mainMenu(std::vector<Mod> &mods) {
       std::cout << "\nWrite the mod name: ";
       std::getline(std::cin >> std::ws, name);
 
-      findMod(mods, name);
+      manager.findMod(name);
 
       break;
     }
@@ -73,9 +73,7 @@ void mainMenu(std::vector<Mod> &mods) {
 }
 
 int main() {
-  std::vector<Mod> mods;
-  ensureModDirectoryExist("mods");
-  loadModsFromDirectory(mods, "mods");
+  ModManager manager("mods");
 
-  mainMenu(mods);
+  mainMenu(manager);
 }

@@ -3,6 +3,11 @@
 #include <iostream>
 #include <vector>
 
+ModManager::ModManager(const std::string &directory) : m_directory(directory) {
+  ensureModDirectoryExist();
+  loadModsFromDirectory();
+}
+
 void ModManager::addMod(const Mod &mod) { m_mods.push_back(mod); }
 
 bool ModManager::toggleModStatus(const std::string &name) {
