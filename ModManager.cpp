@@ -50,9 +50,8 @@ void ensureModDirectoryExist(const std::string &path) {
       std::cout << "Creating mod directory...\n";
       std::filesystem::create_directory(path);
     }
-  } catch (std::filesystem::filesystem_error &e) {
-    std::cerr << "Error: failed to create mods directory\n";
-    e.what();
+  } catch (const std::filesystem::filesystem_error &e) {
+    std::cerr << "Error: failed to create mods directory" << e.what() << '\n';
   }
 }
 
@@ -61,12 +60,11 @@ void loadModsFromDirectory(std::vector<Mod> &mods, const std::string &path) {
     for (const auto &entry : std::filesystem::directory_iterator(path)) {
       if (entry.is_directory()) {
         std::string mod_name = entry.path().filename().string();
-        Mod mod{mod_name, "unkown", true};
+        Mod mod{mod_name, "unknown", true};
         mods.push_back(mod);
       }
     }
-  } catch (std::filesystem::filesystem_error &e) {
-    std::cerr << "Error: failed reading\n";
-    e.what();
+  } catch (const std::filesystem::filesystem_error &e) {
+    std::cerr << "Error: failed reading\n" << e.what() << '\n';
   }
 }
