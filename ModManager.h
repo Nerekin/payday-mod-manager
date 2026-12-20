@@ -17,6 +17,7 @@ private:
   std::string m_directory;
 
   void ensureModDirectoryExist();
+  void loadModsFromDirectory();
 
 public:
   ModManager(const std::string &directory);
@@ -25,7 +26,6 @@ public:
   void showMods() const;
   bool toggleModStatus(const std::string &name);
   void findMod(const std::string &name);
-  void loadModsFromDirectory();
 };
 
 void addMod(std::vector<Mod> &mods, const Mod &new_mod);

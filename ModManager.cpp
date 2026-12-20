@@ -3,12 +3,10 @@
 #include <iostream>
 #include <vector>
 
-void addMod(std::vector<Mod> &mods, const Mod &new_mod) {
-  mods.push_back(new_mod);
-}
+void ModManager::addMod(const Mod &mod) { m_mods.push_back(mod); }
 
-bool toggleModStatus(std::vector<Mod> &mods, const std::string &name) {
-  for (Mod &mod : mods) {
+bool ModManager::toggleModStatus(const std::string &name) {
+  for (Mod &mod : m_mods) {
     if (mod.name == name) {
       mod.installed = !mod.installed;
       std::cout << "\nStatus is changed\n";
@@ -19,8 +17,8 @@ bool toggleModStatus(std::vector<Mod> &mods, const std::string &name) {
   return false;
 }
 
-void findMod(const std::vector<Mod> &mods, const std::string &name) {
-  for (const Mod &mod : mods) {
+void ModManager::findMod(const std::string &name) {
+  for (const Mod &mod : m_mods) {
     if (mod.name == name) {
       std::cout << mod.name << "  " << mod.version << "   "
                 << (mod.installed ? "installed" : "not installed") << std::endl;
@@ -30,12 +28,12 @@ void findMod(const std::vector<Mod> &mods, const std::string &name) {
   std::cout << "\nMod not found\n";
 }
 
-void showMods(const std::vector<Mod> &mods) {
-  if (mods.empty()) {
+void ModManager::showMods() const {
+  if (m_mods.empty()) {
     std::cout << "\nNo mods installed\n";
   } else {
     std::cout << "\n--------Mods----------\n";
-    for (const Mod &element : mods) {
+    for (const Mod &element : m_mods) {
       std::cout << element.name << "  " << element.version << "   "
                 << (element.installed ? "installed" : "not installed")
                 << std::endl;
@@ -43,25 +41,25 @@ void showMods(const std::vector<Mod> &mods) {
   }
 }
 
-void ensureModDirectoryExist(const std::string &path) {
+void ModManager::ensureModDirectoryExist() {
   try {
-    if (!std::filesystem::exists(path) ||
-        !std::filesystem::is_directory(path)) {
+    if (!std::filesystem::exists(m_directory) ||
+        !std::filesystem::is_directory(m_directory)) {
       std::cout << "Creating mod directory...\n";
-      std::filesystem::create_directory(path);
+      std::filesystem::create_directory(m_directory);
     }
   } catch (const std::filesystem::filesystem_error &e) {
     std::cerr << "Error: failed to create mods directory" << e.what() << '\n';
   }
 }
 
-void loadModsFromDirectory(std::vector<Mod> &mods, const std::string &path) {
+void ModManager::loadModsFromDirectory() {
   try {
-    for (const auto &entry : std::filesystem::directory_iterator(path)) {
+    for (const auto &entry : std::filesystem::directory_iterator(m_directory)) {
       if (entry.is_directory()) {
         std::string mod_name = entry.path().filename().string();
         Mod mod{mod_name, "unknown", true};
-        mods.push_back(mod);
+        m_mods.push_back(mod);
       }
     }
   } catch (const std::filesystem::filesystem_error &e) {
