@@ -59,10 +59,9 @@ void ensureModDirectoryExist(const std::string &path) {
 void loadModsFromDirectory(std::vector<Mod> &mods, const std::string &path) {
   try {
     for (const auto &entry : std::filesystem::directory_iterator(path)) {
-      std::filesystem::path mod_path = entry.path();
-      if (std::filesystem::is_directory(mod_path)) {
-        std::string mod_name = mod_path.filename().string();
-        Mod mod{mod_name, "unkown", 1};
+      if (entry.is_directory()) {
+        std::string mod_name = entry.path().filename().string();
+        Mod mod{mod_name, "unkown", true};
         mods.push_back(mod);
       }
     }
