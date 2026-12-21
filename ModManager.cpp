@@ -1,6 +1,8 @@
 #include "ModManager.h"
+#include <cstddef>
 #include <filesystem>
 #include <iostream>
+#include <string>
 #include <vector>
 
 ModManager::ModManager(const std::string &directory) : m_directory(directory) {
@@ -13,8 +15,6 @@ void ModManager::addMod(const Mod &mod) { m_mods.push_back(mod); }
 bool ModManager::toggleModStatus(const std::string &name) {
   for (Mod &mod : m_mods) {
     if (mod.name == name) {
-      mod.installed = !mod.installed;
-
       std::filesystem::path old_path = m_directory / mod.name;
       std::filesystem::path new_path = m_directory / (mod.name + ".disabled");
       std::error_code ec;
@@ -23,14 +23,16 @@ bool ModManager::toggleModStatus(const std::string &name) {
         std::filesystem::rename(old_path, new_path, ec);
         if (ec) {
           std::cerr << "Error: Renaming failed\n" << ec.message() << '\n';
+          return false;
         }
-
       } else {
         std::filesystem::rename(new_path, old_path, ec);
         if (ec) {
           std::cerr << "Error: Renaming failed\n" << ec.message() << '\n';
+          return false;
         }
       }
+      mod.installed = !mod.installed;
       std::cout << "\nStatus is changed\n";
       return true;
     }
@@ -80,8 +82,10 @@ void ModManager::loadModsFromDirectory() {
     for (const auto &entry : std::filesystem::directory_iterator(m_directory)) {
       if (entry.is_directory()) {
         std::string mod_name = entry.path().filename().string();
+        constexpr std::string_view disabled_suffix = ".disabled";
         if (mod_name.ends_with(".disabled")) {
-          Mod mod{mod_name.erase(mod_name.size() - 9), "unknown", false};
+          Mod mod{mod_name.erase(mod_name.size() - disabled_suffix.size()),
+                  "unknown", false};
           m_mods.push_back(std::move(mod));
         } else {
           Mod mod{mod_name, "unknown", true};
