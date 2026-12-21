@@ -2,6 +2,7 @@
 #include <filesystem>
 #include <iostream>
 #include <string>
+#include <string_view>
 #include <system_error>
 #include <vector>
 
@@ -23,7 +24,7 @@ void ModManager::addMod(const Mod &mod) {
   } else if (ec) {
     std::cerr << "Error: Mod is not installed (" << ec.message() << ")\n";
   } else {
-    std::cout << "Mod is already exists\n";
+    std::cout << "Mod already exists\n";
   }
 }
 
