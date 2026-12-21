@@ -31,8 +31,8 @@ sudo pacman -S --needed base-devel cmake
 This project uses out-of-source CMake builds:
 
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/paydaymodlauncher.git
-cd paydaymodlauncher
+git clone [https://github.com/Nerekin/payday-mod-manager.git](https://github.com/Nerekin/payday-mod-manager.git)
+cd payday-mod-manager
 cmake -S . -B build
 cmake --build build
 ./build/paydaymodlauncher
