@@ -5,6 +5,8 @@
 #include <system_error>
 #include <vector>
 
+constexpr std::string_view disabled_suffix = ".disabled";
+
 ModManager::ModManager(const std::filesystem::path &directory)
     : m_directory(directory) {
   ensureModDirectoryExist();
@@ -12,16 +14,16 @@ ModManager::ModManager(const std::filesystem::path &directory)
 }
 
 void ModManager::addMod(const Mod &mod) {
-  std::filesystem::path target_directroy = m_directory / mod.name;
+  std::filesystem::path target_directory = m_directory / mod.name;
   std::error_code ec;
 
-  if (std::filesystem::create_directories(target_directroy, ec)) {
+  if (std::filesystem::create_directory(target_directory, ec)) {
     m_mods.push_back(mod);
     std::cout << "Mod is installed\n";
   } else if (ec) {
-    std::cerr << "Error: Mod is not installed\n";
+    std::cerr << "Error: Mod is not installed (" << ec.message() << ")\n";
   } else {
-    std::cout << "Mod is already exist\n";
+    std::cout << "Mod is already exists\n";
   }
 }
 
@@ -29,8 +31,8 @@ bool ModManager::toggleModStatus(const std::string &name) {
   for (Mod &mod : m_mods) {
     if (mod.name == name) {
       std::filesystem::path active_path = m_directory / mod.name;
-      std::filesystem::path disabled_path =
-          m_directory / (mod.name + ".disabled");
+      std::filesystem::path disabled_path = active_path;
+      disabled_path += disabled_suffix;
 
       const auto &from_path = mod.installed ? active_path : disabled_path;
       const auto &to_path = mod.installed ? disabled_path : active_path;
@@ -93,10 +95,9 @@ void ModManager::loadModsFromDirectory() {
     for (const auto &entry : std::filesystem::directory_iterator(m_directory)) {
       if (entry.is_directory()) {
         std::string mod_name = entry.path().filename().string();
-        constexpr std::string_view disabled_suffix = ".disabled";
-        if (mod_name.ends_with(".disabled")) {
-          mod_name.erase(mod_name.size() - disabled_suffix.size()),
-              m_mods.emplace_back(std::move(mod_name), "unknown", true);
+        if (mod_name.ends_with(disabled_suffix)) {
+          mod_name.erase(mod_name.size() - disabled_suffix.size());
+          m_mods.emplace_back(std::move(mod_name), "unknown", false);
         } else {
           m_mods.emplace_back(std::move(mod_name), "unknown", true);
         }
