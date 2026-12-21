@@ -1,6 +1,7 @@
 #ifndef MODMANAGER_H
 #define MODMANAGER_H
 
+#include <filesystem>
 #include <string>
 #include <vector>
 
@@ -13,7 +14,7 @@ struct Mod {
 class ModManager {
 private:
   std::vector<Mod> m_mods;
-  std::string m_directory;
+  std::filesystem::path m_directory;
 
   void ensureModDirectoryExist();
   void loadModsFromDirectory();
