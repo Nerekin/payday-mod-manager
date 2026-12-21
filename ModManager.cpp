@@ -14,18 +14,25 @@ bool ModManager::toggleModStatus(const std::string &name) {
   for (Mod &mod : m_mods) {
     if (mod.name == name) {
       mod.installed = !mod.installed;
+
       std::filesystem::path old_path = m_directory / mod.name;
       std::filesystem::path new_path = m_directory / (mod.name + ".disabled");
+      std::error_code ec;
+
       if (!mod.installed) {
-        std::filesystem::rename(old_path, new_path);
+        std::filesystem::rename(old_path, new_path, ec);
+        if (ec) {
+          std::cerr << "Error: Renaming failed\n" << ec.message() << '\n';
+        }
+
       } else {
-        std::filesystem::rename(new_path, old_path);
+        std::filesystem::rename(new_path, old_path, ec);
       }
       std::cout << "\nStatus is changed\n";
       return true;
     }
   }
-  std::cout << "\nMod not found\n";
+  std::cout << "\nError: Mod not found\n";
   return false;
 }
 
