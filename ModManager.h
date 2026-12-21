@@ -20,7 +20,7 @@ private:
   void loadModsFromDirectory();
 
 public:
-  explicit ModManager(const std::string &directory);
+  explicit ModManager(const std::filesystem::path &directory);
 
   void addMod(const Mod &mod);
   void showMods() const;
