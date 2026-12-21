@@ -1,10 +1,9 @@
-# Скомпільовані бінарники
 mod-manager
 my_mods
 *.o
 *.out
+build/
 
-# Тимчасові файли та кеш
 .vscode/
 .cache/
 compile_commands.json
