@@ -11,7 +11,19 @@ ModManager::ModManager(const std::filesystem::path &directory)
   loadModsFromDirectory();
 }
 
-void ModManager::addMod(const Mod &mod) { m_mods.push_back(mod); }
+void ModManager::addMod(const Mod &mod) {
+  std::filesystem::path target_directroy = m_directory / mod.name;
+  std::error_code ec;
+
+  if (std::filesystem::create_directories(target_directroy, ec)) {
+    m_mods.push_back(mod);
+    std::cout << "Mod is installed\n";
+  } else if (ec) {
+    std::cerr << "Error: Mod is not installed\n";
+  } else {
+    std::cout << "Mod is already exist\n";
+  }
+}
 
 bool ModManager::toggleModStatus(const std::string &name) {
   for (Mod &mod : m_mods) {
