@@ -27,6 +27,9 @@ bool ModManager::toggleModStatus(const std::string &name) {
 
       } else {
         std::filesystem::rename(new_path, old_path, ec);
+        if (ec) {
+          std::cerr << "Error: Renaming failed\n" << ec.message() << '\n';
+        }
       }
       std::cout << "\nStatus is changed\n";
       return true;
@@ -77,8 +80,13 @@ void ModManager::loadModsFromDirectory() {
     for (const auto &entry : std::filesystem::directory_iterator(m_directory)) {
       if (entry.is_directory()) {
         std::string mod_name = entry.path().filename().string();
-        Mod mod{mod_name, "unknown", true};
-        m_mods.push_back(std::move(mod));
+        if (mod_name.ends_with(".disabled")) {
+          Mod mod{mod_name.erase(mod_name.size() - 9), "unknown", false};
+          m_mods.push_back(std::move(mod));
+        } else {
+          Mod mod{mod_name, "unknown", true};
+          m_mods.push_back(std::move(mod));
+        }
       }
     }
   } catch (const std::filesystem::filesystem_error &e) {
